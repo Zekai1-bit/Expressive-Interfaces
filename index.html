@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dandelions</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="state-meadow" data-cue="drag">
+  <main class="meadow">
+    <canvas id="meadow-canvas" aria-label="A still meadow with three dandelion seed heads. Drag across a seed head to scatter its seeds; where they land, new dandelions grow."></canvas>
+
+    <div class="atmosphere" aria-hidden="true"></div>
+
+    <p class="cue cue--drag" aria-live="polite"><span>Drag gently across a seed head</span></p>
+    <p class="cue cue--gust" aria-live="polite"><span>Hold the sky to call the wind</span></p>
+
+    <div class="controls">
+      <button id="gust-button" class="control" type="button">Gust</button>
+      <button id="reset-button" class="control" type="button" title="Reset (R)">Reset</button>
+      <button id="sound-button" class="control" type="button" aria-pressed="false">Sound</button>
+    </div>
+
+    <a class="references-link" href="references.html">References</a>
+  </main>
+
+  <audio id="wind-audio" src="assets/audio/ambient.mp3" loop preload="none"></audio>
+
+  <script src="js/canvas.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

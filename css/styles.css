@@ -1,0 +1,207 @@
+:root {
+  --ui-size: 12px;
+  --cue-size: 15px;
+  --gap: 8px;
+  --button-pad: 7px 12px;
+
+  --sky: #66c8ce;
+  --ink: #0f3b33;
+  --glass: rgba(255, 255, 255, 0.16);
+  --glass-strong: rgba(255, 255, 255, 0.3);
+  --glass-edge: rgba(255, 255, 255, 0.45);
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --ui-size: 13px;
+    --cue-size: 18px;
+    --gap: 12px;
+    --button-pad: 8px 14px;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --ui-size: 14px;
+    --cue-size: 22px;
+    --gap: 16px;
+    --button-pad: 9px 16px;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  background: var(--sky);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+
+.meadow {
+  position: fixed;
+  inset: 0;
+}
+
+#meadow-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+
+#meadow-canvas:active {
+  cursor: grabbing;
+}
+
+.atmosphere {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.atmosphere::before,
+.atmosphere::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transition: opacity 1.8s ease;
+}
+
+.atmosphere::before {
+  background: radial-gradient(ellipse 45% 55% at 24% 52%, rgba(255, 255, 255, 0.22), transparent 70%);
+  opacity: 0.5;
+}
+
+.atmosphere::after {
+  background: radial-gradient(ellipse 55% 45% at 72% 30%, rgba(255, 255, 255, 0.2), transparent 70%);
+  opacity: 0;
+}
+
+.state-gather .atmosphere::before { opacity: 0.9; }
+.state-release .atmosphere::before { opacity: 1; }
+.state-release .atmosphere::after { opacity: 0.4; }
+.state-drift .atmosphere::before { opacity: 0.35; }
+.state-drift .atmosphere::after { opacity: 1; }
+.state-landGrow .atmosphere::before { opacity: 0.6; }
+.state-landGrow .atmosphere::after { opacity: 0.3; }
+
+.cue {
+  position: absolute;
+  left: 50%;
+  top: 12%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 90vw;
+  text-align: center;
+  font-size: var(--cue-size);
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  color: #fff;
+  text-shadow: 0 0 14px rgba(255, 255, 255, 0.55), 0 1px 2px rgba(15, 59, 51, 0.25);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.cue span {
+  display: inline-block;
+  animation: cue-pulse 2.8s ease-in-out infinite;
+}
+
+body.state-meadow[data-cue="drag"] .cue--drag {
+  opacity: 1;
+}
+
+body[data-cue="gust"]:not(.state-release) .cue--gust {
+  opacity: 0.9;
+}
+
+@keyframes cue-pulse {
+  0%, 100% { opacity: 0.5; transform: scale(0.985); }
+  50%      { opacity: 1;   transform: scale(1.015); }
+}
+
+.controls {
+  position: absolute;
+  right: var(--gap);
+  bottom: var(--gap);
+  display: flex;
+  gap: var(--gap);
+  transition: opacity 1.2s ease;
+}
+
+.state-drift .controls,
+.state-release .controls {
+  opacity: 0.55;
+}
+
+.controls:hover,
+.controls:focus-within {
+  opacity: 1;
+}
+
+.control {
+  font: inherit;
+  font-size: var(--ui-size);
+  letter-spacing: 0.04em;
+  color: #fff;
+  padding: var(--button-pad);
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
+  border-radius: 999px;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.control:hover,
+.control:focus-visible {
+  background: var(--glass-strong);
+  outline: none;
+}
+
+.control:active {
+  transform: scale(0.95);
+}
+
+.control[aria-pressed="true"] {
+  background: rgba(255, 255, 255, 0.38);
+}
+
+.references-link {
+  position: absolute;
+  left: var(--gap);
+  bottom: var(--gap);
+  font-size: calc(var(--ui-size) * 0.8);
+  letter-spacing: 0.05em;
+  color: #fff;
+  text-decoration: none;
+  opacity: 0.06;
+  transition: opacity 1.5s ease;
+}
+
+.references-link:hover,
+.references-link:focus-visible {
+  opacity: 0.85;
+  outline: none;
+}
+
+body.is-idle .references-link {
+  opacity: 0.4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cue span { animation: none; }
+}
